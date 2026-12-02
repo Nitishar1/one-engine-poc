@@ -8,6 +8,10 @@ import type { Report } from '@/features/configurations/reports/report.schema';
 import type { Role } from '@/features/configurations/roles/role.schema';
 import type { AuthUser, LoginRequest } from '@/features/auth/types/auth.types';
 import type { HomeSummary } from '@/features/home/types/home.types';
+import type { Connection } from '@/features/orchestrator/connections/connection.schema';
+import type { RunbookLog } from '@/features/orchestrator/runbookLogs/runbookLogs.schema';
+import type { RunbookSchedule } from '@/features/orchestrator/runbookScheduler/scheduler.schema';
+import type { Tool } from '@/features/orchestrator/toolsIntegration/tool.schema';
 import { API_ENDPOINTS } from '@/services/api/apiEndpoints';
 import type { BaseEntity } from '@/types/common.types';
 import type { NavigationMenu } from '@/types/navigation.types';
@@ -26,6 +30,10 @@ import {
   TIME_ZONES,
   usersSeed,
   type SeedUser,
+  connectionsSeed,
+  runbooksSeed,
+  schedulersSeed,
+  toolsSeed,
 } from '../data/seed';
 import { crudRoutes } from './crudHandlers';
 import { fail, ok, type MockResult, type MockRoute } from './types';
@@ -412,6 +420,146 @@ const userAdminRoutes: MockRoute[] = [
   },
 ];
 
+// ---------------------------------------------------------------- orchestrator
+
+const orchestratorDb = {
+  connections: new MockCollection<Connection>('connections', connectionsSeed),
+  tools: new MockCollection<Tool>('tools', toolsSeed),
+  schedulers: new MockCollection<RunbookSchedule>('schedulers', schedulersSeed),
+};
+
+const runbookNameOf = (id: string) => runbooksSeed.find((r) => r.runbookId === id)?.runbookName;
+
+const WEEK_DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/** Next run time after now (or null): recurrence, repeat window, end date and active flag. */
+function nextOccurrence(s: RunbookSchedule): string | null {
+  if (!s.isActive) return null;
+  const now = dayjs();
+  const start = dayjs(s.startDate);
+  const toMinutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const first = toMinutes(s.startTime);
+  const last = s.repeat && s.endTime && s.endTime !== '00:00' ? toMinutes(s.endTime) : 24 * 60 - 1;
+  const step = s.repeat && s.repeatInterval > 0 ? s.repeatInterval : 24 * 60;
+
+  for (let offset = 0; offset <= 800; offset += 1) {
+    const day = start.add(offset, 'day');
+    if (s.hasEndDate && s.endDate && day.isAfter(s.endDate, 'day')) return null;
+    if (day.isBefore(now, 'day')) continue;
+    const runsToday =
+      s.recurrence === 'One Time'
+        ? offset === 0
+        : s.recurrence === 'Daily'
+          ? offset % s.recurEvery === 0
+          : s.daysOfWeek.includes(WEEK_DAY_NAMES[day.day()]) &&
+            Math.floor(offset / 7) % s.recurEvery === 0;
+    if (runsToday) {
+      for (let m = first; m <= last; m += step) {
+        const at = day.startOf('day').add(m, 'minute');
+        if (at.isAfter(now)) return at.toISOString();
+      }
+    }
+    if (s.recurrence === 'One Time') return null;
+  }
+  return null;
+}
+
+const withScheduleInfo = (s: RunbookSchedule): RunbookSchedule => {
+  const next = nextOccurrence(s);
+  return {
+    ...s,
+    runbookName: runbookNameOf(s.runbookId) ?? '-',
+    nextOccurrence: next,
+    status: !s.isActive ? 'Inactive' : next ? 'Active' : 'Completed',
+  };
+};
+
+const hideConnectionSecrets = ({
+  password: _p,
+  additionalPassword: _a,
+  ...rest
+}: Connection): Connection => rest;
+const hideToolPassword = ({ password: _p, ...rest }: Tool): Tool => rest;
+
+/** A handful of runs per runbook over the last 14 days. */
+const runbookLogs: RunbookLog[] = runbooksSeed.flatMap((rb, r) =>
+  Array.from({ length: 5 }, (_, i) => {
+    const started = dayjs()
+      .subtract(i * 3 + r, 'day')
+      .hour(6 + ((i * 5 + r) % 12))
+      .minute((i * 17) % 60)
+      .second(0);
+    const status = i === 0 && r === 0 ? 'Running' : (i + r) % 4 === 3 ? 'Failed' : 'Success';
+    return {
+      logId: `${rb.runbookId}-log-${i + 1}`,
+      runbookId: rb.runbookId,
+      runbookName: rb.runbookName,
+      startedOn: started.toISOString(),
+      endedOn:
+        status === 'Running' ? null : started.add(45 + ((i * 31) % 240), 'second').toISOString(),
+      status,
+      executedBy: i % 2 ? 'scheduler' : 'SuperUser',
+      message:
+        status === 'Running'
+          ? 'Runbook is running.'
+          : status === 'Failed'
+            ? 'Could not connect to the target: the host did not answer within 20 seconds.'
+            : 'Completed the Runbook Execution.',
+    } satisfies RunbookLog;
+  }),
+);
+
+const orchestratorRoutes: MockRoute[] = [
+  ...mapOutput(
+    keepSecretOnUpdate(
+      keepSecretOnUpdate(
+        crudRoutes(API_ENDPOINTS.connections, orchestratorDb.connections, {
+          label: 'Connection',
+          uniqueField: 'connectionName',
+        }),
+        orchestratorDb.connections,
+        'password',
+      ),
+      orchestratorDb.connections,
+      'additionalPassword',
+    ),
+    hideConnectionSecrets,
+  ),
+  ...mapOutput(
+    keepSecretOnUpdate(
+      crudRoutes(API_ENDPOINTS.tools, orchestratorDb.tools, {
+        label: 'Tool',
+        uniqueField: 'toolName',
+      }),
+      orchestratorDb.tools,
+      'password',
+    ),
+    hideToolPassword,
+  ),
+  ...mapOutput(
+    crudRoutes(API_ENDPOINTS.runbookSchedulers, orchestratorDb.schedulers, {
+      label: 'Scheduler',
+      uniqueField: 'schedulerName',
+    }),
+    withScheduleInfo,
+  ),
+  { method: 'GET', pattern: API_ENDPOINTS.runbooks, handler: () => ok(runbooksSeed) },
+  {
+    method: 'GET',
+    pattern: API_ENDPOINTS.runbookLogs,
+    handler: ({ query }) => {
+      if (!query.runbookId || !query.fromDate || !query.toDate)
+        return fail(400, 'Runbook, Start Date and End Date are required');
+      return ok(
+        runbookLogs.filter((l) => {
+          const day = dayjs(l.startedOn).format('YYYY-MM-DD');
+          return l.runbookId === query.runbookId && day >= query.fromDate && day <= query.toDate;
+        }),
+      );
+    },
+  },
+];
+
 const configurationRoutes: MockRoute[] = [
   ...crudRoutes(API_ENDPOINTS.agentParameters, db.agentParameters, {
     label: 'Parameter group',
@@ -534,5 +682,6 @@ export const mockRoutes: MockRoute[] = [
   ...authRoutes,
   ...navigationRoutes,
   ...userAdminRoutes,
+  ...orchestratorRoutes,
   ...configurationRoutes,
 ];

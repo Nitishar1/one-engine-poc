@@ -15,6 +15,11 @@ export const ROUTES = {
   menus: '/configurations/menus',
   reports: '/configurations/report-designer',
   dataSources: '/configurations/data-sources',
+  /** Orchestrator. Must match the menu URLs set on the backend. */
+  connections: '/orchestrator/connections',
+  toolsIntegration: '/orchestrator/tools',
+  runbookScheduler: '/orchestrator/runbook-scheduler',
+  runbookLogs: '/orchestrator/runbook-logs',
   /** Reports > Runbook Stats. Must match the menu URLs set on the backend. */
   runbookDashboard: '/reports/runbook-stats/dashboard',
   runbookStats: '/reports/runbook-stats/stats',

@@ -49,5 +49,13 @@ export const API_ENDPOINTS = {
   menus: '/configurations/menus',
   reports: '/configurations/reports',
   dataSources: '/configurations/data-sources',
+  /** Orchestrator. */
+  connections: '/orchestrator/connections',
+  tools: '/orchestrator/tools',
+  runbookSchedulers: '/orchestrator/runbook-schedulers',
+  /** Runbook names for the Scheduler and Logs dropdowns. */
+  runbooks: '/orchestrator/runbooks',
+  /** GET ?runbookId=&fromDate=&toDate= */
+  runbookLogs: '/orchestrator/runbook-logs',
   validateDataSource: '/configurations/data-sources/validate',
 } as const;

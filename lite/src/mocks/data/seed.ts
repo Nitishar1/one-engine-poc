@@ -8,6 +8,9 @@ import type { MenuEntity } from '@/features/configurations/menus/menu.schema';
 import type { Report } from '@/features/configurations/reports/report.schema';
 import type { Role } from '@/features/configurations/roles/role.schema';
 import type { ExecutionRecord } from '@/features/home/types/home.types';
+import type { Connection } from '@/features/orchestrator/connections/connection.schema';
+import type { RunbookSchedule } from '@/features/orchestrator/runbookScheduler/scheduler.schema';
+import type { Tool } from '@/features/orchestrator/toolsIntegration/tool.schema';
 
 /** Small demo data set for the mock backend: just enough to try every screen. */
 
@@ -48,6 +51,15 @@ export const menusSeed: MenuEntity[] = [
   menu('m-orch-conn', 'Connections', '/orchestrator/connections', 'network', 1, 'm-orch'),
   menu('m-orch-tools', 'Tools Integration', '/orchestrator/tools', 'monitor', 2, 'm-orch'),
   menu('m-orch-runbook', 'Runbook', '/orchestrator/runbook', 'workflow', 3, 'm-orch'),
+  menu(
+    'm-orch-scheduler',
+    'Runbook Scheduler',
+    '/orchestrator/runbook-scheduler',
+    'network',
+    4,
+    'm-orch',
+  ),
+  menu('m-orch-logs', 'Runbook Logs', '/orchestrator/runbook-logs', 'report', 5, 'm-orch'),
   menu('m-reports', 'Reports', '', 'list', 50),
   menu('m-rep-exec', 'Execution Report', '/reports/executions', 'report', 1, 'm-reports'),
   menu('m-runbook-stats', 'Runbook Stats', '', 'book', 2, 'm-reports'),
@@ -287,3 +299,106 @@ export function generateExecutions(): ExecutionRecord[] {
   }
   return records.sort((a, b) => b.startedOn.localeCompare(a.startedOn));
 }
+
+// ---------------------------------------------------------------- orchestrator (a little data)
+
+/** Runbook names for the Scheduler and Logs dropdowns. */
+export const runbooksSeed = [
+  { runbookId: 'rb-1', runbookName: 'Drive_Monitoring' },
+  { runbookId: 'rb-2', runbookName: 'Anomaly_DataPipeline_Script' },
+  { runbookId: 'rb-3', runbookName: 'CSharpTest' },
+  { runbookId: 'rb-4', runbookName: 'Disk_Cleanup' },
+];
+
+/** Passwords are stored here only; the mock API never returns them. */
+export const connectionsSeed: Connection[] = [
+  {
+    id: 'conn-1',
+    connectionType: 'Windows',
+    connectionName: 'OELAB-Windows-Servers',
+    userName: 'ITISLAB\\2055765',
+    password: 'demo-password',
+    additionalPassword: '',
+    keyAuthentication: false,
+    keyPath: '',
+    ...audit(30),
+  },
+  {
+    id: 'conn-2',
+    connectionType: 'Linux',
+    connectionName: 'OELAB-Linux-SSH',
+    userName: 'oneengine',
+    password: 'demo-password',
+    additionalPassword: '',
+    keyAuthentication: true,
+    keyPath: '/home/oneengine/.ssh/id_rsa',
+    ...audit(12),
+  },
+];
+
+export const toolsSeed: Tool[] = [
+  {
+    id: 'tool-1',
+    toolName: 'Zabbix',
+    requestMechanism: 'Pull',
+    apiType: 'REST',
+    restApiUrl: 'https://zabbix.oelab.local/api_jsonrpc.php',
+    userName: 'zabbix-api',
+    password: 'demo-password',
+    scriptType: 'C#',
+    script: `public class ToolIntegration
+{
+    public string GetAlerts(string apiUrl, string userName, string password)
+    {
+        // Calls problem.get on the Zabbix API and returns the open problems as JSON.
+        return "[]";
+    }
+}
+`,
+    columnMappings: [
+      { oneEngineField: 'HostName', toolParameter: 'host' },
+      { oneEngineField: 'Severity', toolParameter: 'severity' },
+    ],
+    storeAlert: true,
+    ...audit(8),
+  },
+];
+
+const today = dayjs().format('YYYY-MM-DD');
+
+export const schedulersSeed: RunbookSchedule[] = [
+  {
+    id: 'sch-1',
+    schedulerName: 'capacity_forecasting_input_data_pipeline',
+    runbookId: 'rb-1',
+    recurrence: 'Daily',
+    startDate: dayjs(today).subtract(7, 'day').format('YYYY-MM-DD'),
+    startTime: '06:00',
+    recurEvery: 1,
+    daysOfWeek: [],
+    repeat: true,
+    repeatInterval: 60,
+    endTime: '20:00',
+    hasEndDate: true,
+    endDate: '2040-12-31',
+    isActive: true,
+    ...audit(7),
+  },
+  {
+    id: 'sch-2',
+    schedulerName: 'Anomaly_input_data_pipeline',
+    runbookId: 'rb-2',
+    recurrence: 'Weekly',
+    startDate: dayjs(today).subtract(1, 'day').format('YYYY-MM-DD'),
+    startTime: '09:30',
+    recurEvery: 1,
+    daysOfWeek: ['Mon', 'Wed', 'Fri'],
+    repeat: false,
+    repeatInterval: 0,
+    endTime: '00:00',
+    hasEndDate: false,
+    endDate: '',
+    isActive: false,
+    ...audit(1),
+  },
+];

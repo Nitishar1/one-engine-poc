@@ -43,7 +43,7 @@ export function AppSelect<T extends FieldValues>({
         >
           <Select
             id={id}
-            value={field.value === '' ? undefined : field.value}
+            value={field.value === '' || field.value === null ? undefined : field.value}
             onChange={field.onChange}
             onBlur={field.onBlur}
             options={options}

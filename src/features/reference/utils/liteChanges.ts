@@ -24,6 +24,154 @@ export interface LiteUpdate {
 
 export const LITE_UPDATES: LiteUpdate[] = [
   {
+    date: '2 Dec 2026',
+    title: 'Orchestrator: Connections, Tools Integration, Runbook Scheduler, Runbook Logs',
+    summary:
+      'Four new Orchestrator pages built like Role / User / Domain (list + add / edit + delete) ' +
+      'with a little mock data. Tools Integration is a 3-step form: tool details, script in a ' +
+      'Monaco editor, then column mapping and Store Alert (the last button reads Save when ' +
+      'Store Alert is ticked, Submit when not; there is no Alert Store column mapping). ' +
+      'package.json has two new packages: run npm install after updating it.',
+    pages: [
+      { name: 'Orchestrator > Connections', status: 'new' },
+      { name: 'Orchestrator > Tools Integration', status: 'new' },
+      { name: 'Orchestrator > Runbook Scheduler', status: 'new' },
+      { name: 'Orchestrator > Runbook Logs', status: 'new' },
+    ],
+    files: [
+      {
+        path: 'package.json',
+        status: 'changed',
+        note: '@monaco-editor/react 4.7.0 and monaco-editor 0.52.2; then run npm install.',
+      },
+      {
+        path: 'src/config/routes.ts',
+        status: 'changed',
+        note: 'connections, toolsIntegration, runbookScheduler, runbookLogs paths (must match the backend menu URLs).',
+      },
+      {
+        path: 'src/services/api/apiEndpoints.ts',
+        status: 'changed',
+        note: 'connections, tools, runbookSchedulers, runbooks, runbookLogs.',
+      },
+      {
+        path: 'src/components/common/AppSelect.tsx',
+        status: 'changed',
+        note: 'null value shows the placeholder (one line).',
+      },
+      {
+        path: 'src/components/common/AppDatePicker.tsx',
+        status: 'new',
+        note: 'AppDatePicker, AppTimePicker and AppRadioGroup for forms.',
+      },
+      {
+        path: 'src/components/common/CodeEditor.tsx',
+        status: 'new',
+        note: 'Monaco editor (bundled, works offline) bound to the form.',
+      },
+      {
+        path: 'src/features/orchestrator/runbookOptions.api.ts',
+        status: 'new',
+        note: 'Runbook dropdown data for Scheduler and Logs.',
+      },
+      {
+        path: 'src/features/orchestrator/connections/connection.schema.ts',
+        status: 'new',
+        note: 'Connection type and form rules.',
+      },
+      {
+        path: 'src/features/orchestrator/connections/connection.api.ts',
+        status: 'new',
+        note: 'CRUD hooks.',
+      },
+      {
+        path: 'src/features/orchestrator/connections/ConnectionListPage.tsx',
+        status: 'new',
+        note: 'List page.',
+      },
+      {
+        path: 'src/features/orchestrator/connections/ConnectionFormPage.tsx',
+        status: 'new',
+        note: 'Add / Edit page.',
+      },
+      {
+        path: 'src/features/orchestrator/toolsIntegration/tool.schema.ts',
+        status: 'new',
+        note: 'Tool type, form rules, script templates.',
+      },
+      {
+        path: 'src/features/orchestrator/toolsIntegration/tool.api.ts',
+        status: 'new',
+        note: 'CRUD hooks.',
+      },
+      {
+        path: 'src/features/orchestrator/toolsIntegration/ColumnMappingEditor.tsx',
+        status: 'new',
+        note: 'OneEngine field / tool parameter pairs with Add and delete.',
+      },
+      {
+        path: 'src/features/orchestrator/toolsIntegration/ToolListPage.tsx',
+        status: 'new',
+        note: 'List page.',
+      },
+      {
+        path: 'src/features/orchestrator/toolsIntegration/ToolFormPage.tsx',
+        status: 'new',
+        note: '3-step Add / Edit page; last button Save (Store Alert ticked) or Submit.',
+      },
+      {
+        path: 'src/features/orchestrator/runbookScheduler/scheduler.schema.ts',
+        status: 'new',
+        note: 'Schedule type, recurrence, intervals, form rules.',
+      },
+      {
+        path: 'src/features/orchestrator/runbookScheduler/scheduler.api.ts',
+        status: 'new',
+        note: 'CRUD hooks.',
+      },
+      {
+        path: 'src/features/orchestrator/runbookScheduler/SchedulerListPage.tsx',
+        status: 'new',
+        note: 'List page (Next Occurrence, Status).',
+      },
+      {
+        path: 'src/features/orchestrator/runbookScheduler/SchedulerFormPage.tsx',
+        status: 'new',
+        note: 'Add / Edit page.',
+      },
+      {
+        path: 'src/features/orchestrator/runbookLogs/runbookLogs.schema.ts',
+        status: 'new',
+        note: 'Filter rules and log type.',
+      },
+      {
+        path: 'src/features/orchestrator/runbookLogs/runbookLogs.api.ts',
+        status: 'new',
+        note: 'useRunbookLogs(filter).',
+      },
+      {
+        path: 'src/features/orchestrator/runbookLogs/RunbookLogsPage.tsx',
+        status: 'new',
+        note: 'Filter + logs grid.',
+      },
+      {
+        path: 'src/config/pageRegistry.ts',
+        status: 'changed',
+        note: 'Four new entries before runbookDashboard.',
+      },
+      {
+        path: 'src/mocks/data/seed.ts',
+        status: 'changed',
+        note: 'Scheduler / Logs menus; orchestrator seed at the end.',
+      },
+      {
+        path: 'src/mocks/handlers/index.ts',
+        status: 'changed',
+        note: 'New orchestratorRoutes block, added to mockRoutes.',
+      },
+    ],
+  },
+  {
     date: '26 Nov 2026',
     title: 'Privacy Notice opens in a pop-up',
     summary:

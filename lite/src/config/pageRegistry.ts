@@ -54,6 +54,21 @@ export const PAGE_REGISTRY: Record<string, PageEntry> = {
     list: lazy(() => import('@/features/configurations/dataSources/DataSourceListPage')),
     form: lazy(() => import('@/features/configurations/dataSources/DataSourceFormPage')),
   },
+  [ROUTES.connections]: {
+    list: lazy(() => import('@/features/orchestrator/connections/ConnectionListPage')),
+    form: lazy(() => import('@/features/orchestrator/connections/ConnectionFormPage')),
+  },
+  [ROUTES.toolsIntegration]: {
+    list: lazy(() => import('@/features/orchestrator/toolsIntegration/ToolListPage')),
+    form: lazy(() => import('@/features/orchestrator/toolsIntegration/ToolFormPage')),
+  },
+  [ROUTES.runbookScheduler]: {
+    list: lazy(() => import('@/features/orchestrator/runbookScheduler/SchedulerListPage')),
+    form: lazy(() => import('@/features/orchestrator/runbookScheduler/SchedulerFormPage')),
+  },
+  [ROUTES.runbookLogs]: {
+    list: lazy(() => import('@/features/orchestrator/runbookLogs/RunbookLogsPage')),
+  },
   [ROUTES.runbookDashboard]: {
     list: lazy(() => import('@/features/reports/runbookStats/dashboard/RunbookDashboardPage')),
   },
