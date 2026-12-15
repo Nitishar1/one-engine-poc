@@ -8,6 +8,7 @@ import type { Report } from '@/features/configurations/reports/report.schema';
 import type { Role } from '@/features/configurations/roles/role.schema';
 import type { AuthUser, LoginRequest } from '@/features/auth/types/auth.types';
 import type { HomeSummary } from '@/features/home/types/home.types';
+import type { Agent } from '@/features/agentRepository/agent.schema';
 import type { Connection } from '@/features/orchestrator/connections/connection.schema';
 import type { RunbookLog } from '@/features/orchestrator/runbookLogs/runbookLogs.schema';
 import type { RunbookSchedule } from '@/features/orchestrator/runbookScheduler/scheduler.schema';
@@ -34,6 +35,7 @@ import {
   runbooksSeed,
   schedulersSeed,
   toolsSeed,
+  agentsSeed,
 } from '../data/seed';
 import { crudRoutes } from './crudHandlers';
 import { fail, ok, type MockResult, type MockRoute } from './types';
@@ -509,7 +511,10 @@ const runbookLogs: RunbookLog[] = runbooksSeed.flatMap((rb, r) =>
   }),
 );
 
+const agentsDb = new MockCollection<Agent>('agents-v2', agentsSeed);
+
 const orchestratorRoutes: MockRoute[] = [
+  ...crudRoutes(API_ENDPOINTS.agents, agentsDb, { label: 'Agent', uniqueField: 'agentName' }),
   ...mapOutput(
     keepSecretOnUpdate(
       keepSecretOnUpdate(

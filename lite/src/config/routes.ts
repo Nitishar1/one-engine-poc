@@ -5,6 +5,7 @@
 export const ROUTES = {
   login: '/login',
   home: '/home',
+  agentRepository: '/agent-repository',
   agentParameters: '/configurations/agent-parameters',
   appSettings: '/configurations/app-settings',
   roles: '/configurations/roles',

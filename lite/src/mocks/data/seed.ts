@@ -8,6 +8,7 @@ import type { MenuEntity } from '@/features/configurations/menus/menu.schema';
 import type { Report } from '@/features/configurations/reports/report.schema';
 import type { Role } from '@/features/configurations/roles/role.schema';
 import type { ExecutionRecord } from '@/features/home/types/home.types';
+import type { Agent } from '@/features/agentRepository/agent.schema';
 import type { Connection } from '@/features/orchestrator/connections/connection.schema';
 import type { RunbookSchedule } from '@/features/orchestrator/runbookScheduler/scheduler.schema';
 import type { Tool } from '@/features/orchestrator/toolsIntegration/tool.schema';
@@ -401,4 +402,113 @@ export const schedulersSeed: RunbookSchedule[] = [
     isActive: false,
     ...audit(1),
   },
+];
+
+// ---------------------------------------------------------------- agent repository (a little data)
+
+const PREREQUISITES = `Hardware
+8 core processor - Multi-processor enabled Virtual Machine
+16 GB or greater RAM
+Software
+Windows Server 2016 or above.
+.NET Framework 4.7.2 or above.
+PowerShell 5.1 or above.
+Access
+Dedicated Service Account with access to the target servers`;
+
+const agent = (
+  id: string,
+  agentName: string,
+  category: Agent['category'],
+  subCategory: string,
+  scriptType: Agent['scriptType'],
+  shortDescription: string,
+  script: string,
+  extra: Partial<Agent> = {},
+): Agent => ({
+  id,
+  agentName,
+  category,
+  subCategory,
+  functionName: agentName.replace(/\W/g, ''),
+  scriptType,
+  parameters: [],
+  icon: '',
+  shortDescription,
+  fullDescription: `${shortDescription}\nRuns on the target configuration item and returns its result to the runbook.`,
+  prerequisites: PREREQUISITES,
+  script,
+  isDefault: false,
+  isActive: true,
+  ...audit(5),
+  ...extra,
+});
+
+export const agentsSeed: Agent[] = [
+  agent(
+    'agent-1',
+    'NewAgent1',
+    'Agents',
+    'Windows',
+    'C#',
+    'This is created for testing purpose',
+    'public object Test(string Name) {\n    return Name;\n}\n',
+    {
+      functionName: 'Test',
+      parameters: [{ name: 'Name', dataType: 'string' }],
+      isDefault: true,
+    },
+  ),
+  agent(
+    'agent-2',
+    'StartServiceProcess',
+    'Agents',
+    'Windows',
+    'PowerShell',
+    'Starts a stopped Windows service and confirms it is running.',
+    'param([string]$ServiceName)\nStart-Service -Name $ServiceName\n(Get-Service -Name $ServiceName).Status\n',
+    {
+      parameters: [
+        { name: 'ServiceName', dataType: 'string' },
+        { name: 'TimeoutSeconds', dataType: 'int' },
+      ],
+    },
+  ),
+  agent(
+    'agent-3',
+    'healthCheck',
+    'Agents',
+    'Non Windows',
+    'Shell',
+    'Checks disk, memory and load on a Linux server.',
+    '#!/bin/sh\ndf -h\nfree -m\nuptime\n',
+  ),
+  agent(
+    'agent-4',
+    'LinuxDatabasePatching',
+    'AI Agents',
+    'Traditional AI',
+    'Python',
+    'Data extraction AI agent is an intelligent software that reads patch notes and plans database patching.',
+    'def run(target: str) -> str:\n    return f"Patch plan ready for {target}"\n',
+  ),
+  agent(
+    'agent-5',
+    'test1',
+    'AI Agents',
+    'Traditional AI',
+    'Python',
+    'To condense long texts, audio, or video into shorter summaries.',
+    'def summarize(text: str) -> str:\n    return text[:200]\n',
+  ),
+  agent(
+    'agent-6',
+    'CleanupTempFiles',
+    'Others',
+    'Windows',
+    'PowerShell',
+    'Removes temporary files older than 7 days.',
+    'Get-ChildItem $env:TEMP -Recurse | Where-Object LastWriteTime -lt (Get-Date).AddDays(-7) | Remove-Item -Recurse -Force\n',
+    { isActive: false },
+  ),
 ];

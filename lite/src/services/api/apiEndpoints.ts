@@ -49,6 +49,8 @@ export const API_ENDPOINTS = {
   menus: '/configurations/menus',
   reports: '/configurations/reports',
   dataSources: '/configurations/data-sources',
+  /** Agent Repository. */
+  agents: '/agents',
   /** Orchestrator. */
   connections: '/orchestrator/connections',
   tools: '/orchestrator/tools',

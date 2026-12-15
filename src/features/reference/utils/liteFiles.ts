@@ -103,6 +103,7 @@ const ORDER = [
   'src/features/configurations/reports/',
   'src/features/configurations/lockedAccounts/',
   'src/features/configurations/authorization/',
+  'src/features/agentRepository/',
   'src/features/orchestrator/runbookOptions.api.ts',
   'src/features/orchestrator/',
   'src/features/reports/',

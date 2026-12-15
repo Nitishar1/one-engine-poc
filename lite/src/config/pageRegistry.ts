@@ -54,6 +54,10 @@ export const PAGE_REGISTRY: Record<string, PageEntry> = {
     list: lazy(() => import('@/features/configurations/dataSources/DataSourceListPage')),
     form: lazy(() => import('@/features/configurations/dataSources/DataSourceFormPage')),
   },
+  [ROUTES.agentRepository]: {
+    list: lazy(() => import('@/features/agentRepository/AgentListPage')),
+    form: lazy(() => import('@/features/agentRepository/AgentFormPage')),
+  },
   [ROUTES.connections]: {
     list: lazy(() => import('@/features/orchestrator/connections/ConnectionListPage')),
     form: lazy(() => import('@/features/orchestrator/connections/ConnectionFormPage')),

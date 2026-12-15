@@ -24,6 +24,78 @@ export interface LiteUpdate {
 
 export const LITE_UPDATES: LiteUpdate[] = [
   {
+    date: '15 Dec 2026',
+    title: 'Agent Repository page (Agents / AI Agents / Others)',
+    summary:
+      'New Agent Repository page: coloured category tiles (Agents / AI Agents / Others), sub ' +
+      'categories on the left (Windows / Non Windows, Traditional AI / Generative AI), agent ' +
+      'cards with edit / delete and View Details (pop-up with all details). Add / Update Agent ' +
+      'with Agent Name, Category, Sub Category, Function Name, Script Type, Add Parameter pop-up ' +
+      '(name + data type), Icon upload, Short / Full Description, Prerequisites, Script (Monaco), ' +
+      'Is Default and, on edit, an Active switch. Built like Users / Roles.',
+    pages: [{ name: 'Agent Repository', status: 'new' }],
+    files: [
+      {
+        path: 'src/config/routes.ts',
+        status: 'changed',
+        note: "agentRepository: '/agent-repository' (must match the backend menu URL).",
+      },
+      { path: 'src/services/api/apiEndpoints.ts', status: 'changed', note: "agents: '/agents'." },
+      {
+        path: 'src/components/common/AppSwitch.tsx',
+        status: 'new',
+        note: 'Yes / No switch for forms (Active).',
+      },
+      {
+        path: 'src/features/agentRepository/agent.schema.ts',
+        status: 'new',
+        note: 'Agent type, categories, sub categories, script types, form rules.',
+      },
+      { path: 'src/features/agentRepository/agent.api.ts', status: 'new', note: 'CRUD hooks.' },
+      {
+        path: 'src/features/agentRepository/AgentCard.tsx',
+        status: 'new',
+        note: 'Agent card and AgentIcon.',
+      },
+      {
+        path: 'src/features/agentRepository/AgentDetailsModal.tsx',
+        status: 'new',
+        note: 'View Details pop-up.',
+      },
+      {
+        path: 'src/features/agentRepository/AgentParametersModal.tsx',
+        status: 'new',
+        note: 'Add Parameter pop-up and the parameter chips in the form.',
+      },
+      {
+        path: 'src/features/agentRepository/AgentIconUpload.tsx',
+        status: 'new',
+        note: 'Icon file upload with preview.',
+      },
+      {
+        path: 'src/features/agentRepository/AgentListPage.tsx',
+        status: 'new',
+        note: 'Tabs, sub categories, search, cards.',
+      },
+      {
+        path: 'src/features/agentRepository/AgentFormPage.tsx',
+        status: 'new',
+        note: 'Add / Update Agent.',
+      },
+      {
+        path: 'src/config/pageRegistry.ts',
+        status: 'changed',
+        note: 'agentRepository entry before connections.',
+      },
+      { path: 'src/mocks/data/seed.ts', status: 'changed', note: 'agentsSeed at the end.' },
+      {
+        path: 'src/mocks/handlers/index.ts',
+        status: 'changed',
+        note: 'agentsDb + agents crudRoutes at the top of orchestratorRoutes.',
+      },
+    ],
+  },
+  {
     date: '2 Dec 2026',
     title: 'Orchestrator: Connections, Tools Integration, Runbook Scheduler, Runbook Logs',
     summary:
