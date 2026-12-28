@@ -1,16 +1,15 @@
 /**
  * Tab Items API: GET/POST /itassistant/tab-items, GET/PUT/DELETE /itassistant/tab-items/:id.
  *
- * SAMPLE DATA is kept here (not in src/mocks): with VITE_USE_MOCKS=true the page works on it in
- * memory; with VITE_USE_MOCKS=false the hooks call the real API above. tabId values match the
- * sample tabs in ../tabs/tab.api.ts.
+ * SAMPLE DATA is kept here (not in src/mocks/data): with VITE_USE_MOCKS=true the mock backend
+ * (src/mocks/handlers) serves it; with VITE_USE_MOCKS=false the real API is called.
  */
 import { createCrudHooks } from '@/hooks/useCrudQueries';
 import { API_ENDPOINTS } from '@/services/api/apiEndpoints';
-import { pickCrudService } from '@/services/api/memoryCrudService';
+import { createCrudService } from '@/services/api/crudService';
 import type { TabItem } from './tabItem.schema';
 
-const SAMPLE: TabItem[] = [
+export const TAB_ITEM_SAMPLE: TabItem[] = [
   {
     id: 'item-1',
     tabId: 'tab-1',
@@ -78,8 +77,5 @@ const SAMPLE: TabItem[] = [
   },
 ];
 
-export const tabItemService = pickCrudService<TabItem>(API_ENDPOINTS.itTabItems, SAMPLE, {
-  idPrefix: 'item',
-  label: 'Tab Item',
-});
+export const tabItemService = createCrudService<TabItem>(API_ENDPOINTS.itTabItems);
 export const tabItemHooks = createCrudHooks('it-tab-items', tabItemService, 'Tab Item');

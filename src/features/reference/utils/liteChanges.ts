@@ -28,8 +28,8 @@ export const LITE_UPDATES: LiteUpdate[] = [
     title: 'ITAssistant: User Agreement, Tabs and Tab Items pages',
     summary:
       'Three ITAssistant pages built like Users / Roles (list + add / edit / delete). Their small ' +
-      'sample data lives in each *.api.ts file (not in src/mocks): with VITE_USE_MOCKS=true ' +
-      'the pages use it in memory, with VITE_USE_MOCKS=false they call the real API. Tab Items ' +
+      'sample data lives in each *.api.ts file (not in src/mocks/data): with VITE_USE_MOCKS=true ' +
+      'the mock backend serves it, with VITE_USE_MOCKS=false they call the real API. Tab Items ' +
       'take Tab Mode and Control Name from the chosen tab; Execution Script uses Monaco.',
     pages: [
       { name: 'ITAssistant > User Agreement', status: 'new' },
@@ -48,9 +48,9 @@ export const LITE_UPDATES: LiteUpdate[] = [
         note: 'userAgreements, itTabs, itTabItems.',
       },
       {
-        path: 'src/services/api/memoryCrudService.ts',
-        status: 'new',
-        note: 'pickCrudService: the real API, or the sample data of the page when VITE_USE_MOCKS=true.',
+        path: 'src/mocks/handlers/index.ts',
+        status: 'changed',
+        note: 'Mock routes for the 3 ITAssistant APIs, using the sample data from their *.api.ts files (skip on the lab laptop).',
       },
       {
         path: 'src/components/common/AppImageUpload.tsx',

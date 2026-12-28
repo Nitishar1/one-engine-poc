@@ -1,15 +1,15 @@
 /**
  * Tabs API: GET/POST /itassistant/tabs, GET/PUT/DELETE /itassistant/tabs/:id.
  *
- * SAMPLE DATA is kept here (not in src/mocks): with VITE_USE_MOCKS=true the page works on it in
- * memory; with VITE_USE_MOCKS=false the hooks call the real API above.
+ * SAMPLE DATA is kept here (not in src/mocks/data): with VITE_USE_MOCKS=true the mock backend
+ * (src/mocks/handlers) serves it; with VITE_USE_MOCKS=false the real API is called.
  */
 import { createCrudHooks } from '@/hooks/useCrudQueries';
 import { API_ENDPOINTS } from '@/services/api/apiEndpoints';
-import { pickCrudService } from '@/services/api/memoryCrudService';
+import { createCrudService } from '@/services/api/crudService';
 import type { ItTab } from './tab.schema';
 
-const SAMPLE: ItTab[] = [
+export const TAB_SAMPLE: ItTab[] = [
   {
     id: 'tab-1',
     tabName: 'PCOptimizer',
@@ -48,9 +48,5 @@ const SAMPLE: ItTab[] = [
   },
 ];
 
-export const tabService = pickCrudService<ItTab>(API_ENDPOINTS.itTabs, SAMPLE, {
-  idPrefix: 'tab',
-  label: 'Tab',
-  uniqueField: 'tabName',
-});
+export const tabService = createCrudService<ItTab>(API_ENDPOINTS.itTabs);
 export const tabHooks = createCrudHooks('it-tabs', tabService, 'Tab');

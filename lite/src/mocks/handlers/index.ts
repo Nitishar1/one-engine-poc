@@ -9,6 +9,12 @@ import type { Role } from '@/features/configurations/roles/role.schema';
 import type { AuthUser, LoginRequest } from '@/features/auth/types/auth.types';
 import type { HomeSummary } from '@/features/home/types/home.types';
 import type { Agent } from '@/features/agentRepository/agent.schema';
+import { USER_AGREEMENT_SAMPLE } from '@/features/itAssistant/userAgreement/userAgreement.api';
+import type { UserAgreement } from '@/features/itAssistant/userAgreement/userAgreement.schema';
+import { TAB_SAMPLE } from '@/features/itAssistant/tabs/tab.api';
+import type { ItTab } from '@/features/itAssistant/tabs/tab.schema';
+import { TAB_ITEM_SAMPLE } from '@/features/itAssistant/tabItems/tabItem.api';
+import type { TabItem } from '@/features/itAssistant/tabItems/tabItem.schema';
 import type { Connection } from '@/features/orchestrator/connections/connection.schema';
 import type { RunbookLog } from '@/features/orchestrator/runbookLogs/runbookLogs.schema';
 import type { RunbookSchedule } from '@/features/orchestrator/runbookScheduler/scheduler.schema';
@@ -565,6 +571,26 @@ const orchestratorRoutes: MockRoute[] = [
   },
 ];
 
+// ---------------------------------------------------------------- ITAssistant
+// The sample rows live in each feature's *.api.ts file.
+
+const itAssistantRoutes: MockRoute[] = [
+  ...crudRoutes(
+    API_ENDPOINTS.userAgreements,
+    new MockCollection<UserAgreement>('it-user-agreements', USER_AGREEMENT_SAMPLE),
+    { label: 'Agreement' },
+  ),
+  ...crudRoutes(API_ENDPOINTS.itTabs, new MockCollection<ItTab>('it-tabs', TAB_SAMPLE), {
+    label: 'Tab',
+    uniqueField: 'tabName',
+  }),
+  ...crudRoutes(
+    API_ENDPOINTS.itTabItems,
+    new MockCollection<TabItem>('it-tab-items', TAB_ITEM_SAMPLE),
+    { label: 'Tab Item' },
+  ),
+];
+
 const configurationRoutes: MockRoute[] = [
   ...crudRoutes(API_ENDPOINTS.agentParameters, db.agentParameters, {
     label: 'Parameter group',
@@ -688,5 +714,6 @@ export const mockRoutes: MockRoute[] = [
   ...navigationRoutes,
   ...userAdminRoutes,
   ...orchestratorRoutes,
+  ...itAssistantRoutes,
   ...configurationRoutes,
 ];

@@ -1,15 +1,15 @@
 /**
  * User Agreement API: GET/POST /itassistant/user-agreements, GET/PUT/DELETE .../:id.
  *
- * SAMPLE DATA is kept here (not in src/mocks): with VITE_USE_MOCKS=true the page works on it in
- * memory; with VITE_USE_MOCKS=false the hooks call the real API above.
+ * SAMPLE DATA is kept here (not in src/mocks/data): with VITE_USE_MOCKS=true the mock backend
+ * (src/mocks/handlers) serves it; with VITE_USE_MOCKS=false the real API is called.
  */
 import { createCrudHooks } from '@/hooks/useCrudQueries';
 import { API_ENDPOINTS } from '@/services/api/apiEndpoints';
-import { pickCrudService } from '@/services/api/memoryCrudService';
+import { createCrudService } from '@/services/api/crudService';
 import type { UserAgreement } from './userAgreement.schema';
 
-const SAMPLE: UserAgreement[] = [
+export const USER_AGREEMENT_SAMPLE: UserAgreement[] = [
   {
     id: 'ua-1',
     agreementContent:
@@ -19,11 +19,7 @@ const SAMPLE: UserAgreement[] = [
   },
 ];
 
-export const userAgreementService = pickCrudService<UserAgreement>(
-  API_ENDPOINTS.userAgreements,
-  SAMPLE,
-  { idPrefix: 'ua', label: 'Agreement' },
-);
+export const userAgreementService = createCrudService<UserAgreement>(API_ENDPOINTS.userAgreements);
 export const userAgreementHooks = createCrudHooks(
   'user-agreements',
   userAgreementService,
