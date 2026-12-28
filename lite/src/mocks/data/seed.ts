@@ -107,7 +107,10 @@ export const menusSeed: MenuEntity[] = [
     'm-config',
   ),
   menu('m-datasource', 'DataSource', '/configurations/data-sources', 'database', 10, 'm-config'),
-  menu('m-it', 'ITAssistant', '/it-assistant', 'bot', 90),
+  menu('m-it', 'ITAssistant', '', 'bot', 90),
+  menu('m-it-agreement', 'User Agreement', '/it-assistant/user-agreement', 'file', 1, 'm-it'),
+  menu('m-it-tabs', 'Tabs', '/it-assistant/tabs', 'table', 2, 'm-it'),
+  menu('m-it-tab-items', 'Tab Items', '/it-assistant/tab-items', 'list', 3, 'm-it'),
 ];
 
 export const rolesSeed: Role[] = [

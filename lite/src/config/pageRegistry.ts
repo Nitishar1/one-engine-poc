@@ -73,6 +73,18 @@ export const PAGE_REGISTRY: Record<string, PageEntry> = {
   [ROUTES.runbookLogs]: {
     list: lazy(() => import('@/features/orchestrator/runbookLogs/RunbookLogsPage')),
   },
+  [ROUTES.userAgreement]: {
+    list: lazy(() => import('@/features/itAssistant/userAgreement/UserAgreementListPage')),
+    form: lazy(() => import('@/features/itAssistant/userAgreement/UserAgreementFormPage')),
+  },
+  [ROUTES.itTabs]: {
+    list: lazy(() => import('@/features/itAssistant/tabs/TabListPage')),
+    form: lazy(() => import('@/features/itAssistant/tabs/TabFormPage')),
+  },
+  [ROUTES.itTabItems]: {
+    list: lazy(() => import('@/features/itAssistant/tabItems/TabItemListPage')),
+    form: lazy(() => import('@/features/itAssistant/tabItems/TabItemFormPage')),
+  },
   [ROUTES.runbookDashboard]: {
     list: lazy(() => import('@/features/reports/runbookStats/dashboard/RunbookDashboardPage')),
   },

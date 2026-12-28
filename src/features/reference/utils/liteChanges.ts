@@ -24,6 +24,112 @@ export interface LiteUpdate {
 
 export const LITE_UPDATES: LiteUpdate[] = [
   {
+    date: '28 Dec 2026',
+    title: 'ITAssistant: User Agreement, Tabs and Tab Items pages',
+    summary:
+      'Three ITAssistant pages built like Users / Roles (list + add / edit / delete). Their small ' +
+      'sample data lives in each *.api.ts file (not in src/mocks): with VITE_USE_MOCKS=true ' +
+      'the pages use it in memory, with VITE_USE_MOCKS=false they call the real API. Tab Items ' +
+      'take Tab Mode and Control Name from the chosen tab; Execution Script uses Monaco.',
+    pages: [
+      { name: 'ITAssistant > User Agreement', status: 'new' },
+      { name: 'ITAssistant > Tabs', status: 'new' },
+      { name: 'ITAssistant > Tab Items', status: 'new' },
+    ],
+    files: [
+      {
+        path: 'src/config/routes.ts',
+        status: 'changed',
+        note: 'userAgreement, itTabs, itTabItems paths (must match the backend menu URLs).',
+      },
+      {
+        path: 'src/services/api/apiEndpoints.ts',
+        status: 'changed',
+        note: 'userAgreements, itTabs, itTabItems.',
+      },
+      {
+        path: 'src/services/api/memoryCrudService.ts',
+        status: 'new',
+        note: 'pickCrudService: the real API, or the sample data of the page when VITE_USE_MOCKS=true.',
+      },
+      {
+        path: 'src/components/common/AppImageUpload.tsx',
+        status: 'new',
+        note: 'Generic Upload Icon / Choose File field with preview.',
+      },
+      {
+        path: 'src/features/itAssistant/userAgreement/userAgreement.schema.ts',
+        status: 'new',
+        note: 'Agreement type and rules.',
+      },
+      {
+        path: 'src/features/itAssistant/userAgreement/userAgreement.api.ts',
+        status: 'new',
+        note: 'Hooks + sample data.',
+      },
+      {
+        path: 'src/features/itAssistant/userAgreement/UserAgreementListPage.tsx',
+        status: 'new',
+        note: 'List + view pop-up.',
+      },
+      {
+        path: 'src/features/itAssistant/userAgreement/UserAgreementFormPage.tsx',
+        status: 'new',
+        note: 'Add / Edit Agreement.',
+      },
+      {
+        path: 'src/features/itAssistant/tabs/tab.schema.ts',
+        status: 'new',
+        note: 'Tab type, modes, rules.',
+      },
+      {
+        path: 'src/features/itAssistant/tabs/tab.api.ts',
+        status: 'new',
+        note: 'Hooks + sample data.',
+      },
+      {
+        path: 'src/features/itAssistant/tabs/TabListPage.tsx',
+        status: 'new',
+        note: 'View Tab(s).',
+      },
+      {
+        path: 'src/features/itAssistant/tabs/TabFormPage.tsx',
+        status: 'new',
+        note: 'Add / Update Tab.',
+      },
+      {
+        path: 'src/features/itAssistant/tabItems/tabItem.schema.ts',
+        status: 'new',
+        note: 'Tab Item type, action / script types, rules.',
+      },
+      {
+        path: 'src/features/itAssistant/tabItems/tabItem.api.ts',
+        status: 'new',
+        note: 'Hooks + sample data.',
+      },
+      {
+        path: 'src/features/itAssistant/tabItems/TabItemListPage.tsx',
+        status: 'new',
+        note: 'View Tab Item(s).',
+      },
+      {
+        path: 'src/features/itAssistant/tabItems/TabItemFormPage.tsx',
+        status: 'new',
+        note: 'Add / Update Tab Item.',
+      },
+      {
+        path: 'src/config/pageRegistry.ts',
+        status: 'changed',
+        note: 'Three ITAssistant entries before runbookDashboard.',
+      },
+      {
+        path: 'src/mocks/data/seed.ts',
+        status: 'changed',
+        note: 'ITAssistant menu is now a group: User Agreement, Tabs, Tab Items.',
+      },
+    ],
+  },
+  {
     date: '15 Dec 2026',
     title: 'Agent Repository page (Agents / AI Agents / Others)',
     summary:

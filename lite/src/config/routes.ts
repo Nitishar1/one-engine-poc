@@ -21,6 +21,10 @@ export const ROUTES = {
   toolsIntegration: '/orchestrator/tools',
   runbookScheduler: '/orchestrator/runbook-scheduler',
   runbookLogs: '/orchestrator/runbook-logs',
+  /** ITAssistant. Must match the menu URLs set on the backend. */
+  userAgreement: '/it-assistant/user-agreement',
+  itTabs: '/it-assistant/tabs',
+  itTabItems: '/it-assistant/tab-items',
   /** Reports > Runbook Stats. Must match the menu URLs set on the backend. */
   runbookDashboard: '/reports/runbook-stats/dashboard',
   runbookStats: '/reports/runbook-stats/stats',

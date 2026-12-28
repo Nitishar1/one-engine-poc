@@ -51,6 +51,10 @@ export const API_ENDPOINTS = {
   dataSources: '/configurations/data-sources',
   /** Agent Repository. */
   agents: '/agents',
+  /** ITAssistant. */
+  userAgreements: '/itassistant/user-agreements',
+  itTabs: '/itassistant/tabs',
+  itTabItems: '/itassistant/tab-items',
   /** Orchestrator. */
   connections: '/orchestrator/connections',
   tools: '/orchestrator/tools',
