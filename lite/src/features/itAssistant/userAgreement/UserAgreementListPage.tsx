@@ -1,12 +1,15 @@
 /**
- * ITAssistant > User Agreement ("View Agreement"): search, sort, add / edit / delete, and a
+ * ITAssistant > User Agreement ("View Agreement"): search, sort, Language (opens the User Agreement Language
+ * page), add / edit / delete, and a
  * view pop-up with the full text (Modified By / On and actions come from CrudListPage).
  */
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { ColumnsType } from 'antd/es/table';
+import { useNavigate } from 'react-router-dom';
+import { Languages } from 'lucide-react';
 import { AppModal } from '@/components/common/AppModal';
 import { CrudListPage } from '@/components/common/CrudListPage';
-import { ROUTES } from '@/config/routes';
+import { languagesPath, ROUTES } from '@/config/routes';
 import { formatDateTime } from '@/utils/formatters';
 import { userAgreementHooks } from './userAgreement.api';
 import type { UserAgreement } from './userAgreement.schema';
@@ -27,6 +30,17 @@ const nameOf = (row: UserAgreement) =>
 const searchValues = (row: UserAgreement) => [row.agreementContent, row.modifiedBy];
 
 export default function UserAgreementListPage() {
+  const navigate = useNavigate();
+  const languageAction = useCallback(
+    (row: UserAgreement) => [
+      {
+        label: 'Language',
+        icon: <Languages size={15} />,
+        onClick: () => navigate(languagesPath(ROUTES.userAgreement, row.id)),
+      },
+    ],
+    [navigate],
+  );
   const [viewing, setViewing] = useState<UserAgreement>();
   return (
     <CrudListPage
@@ -38,6 +52,8 @@ export default function UserAgreementListPage() {
       columns={COLUMNS}
       nameOf={nameOf}
       searchValues={searchValues}
+      rowActions={languageAction}
+      rowActionCount={1}
       onView={setViewing}
     >
       <AppModal

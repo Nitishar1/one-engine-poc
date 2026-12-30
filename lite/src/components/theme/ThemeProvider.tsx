@@ -37,7 +37,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         theme={antdTheme}
         componentSize="middle"
         wave={{ disabled: true }}
-        tooltip={{ unique: true, arrow: false }}
+        tooltip={{ arrow: false }}
       >
         <AntApp>{children}</AntApp>
         <Toaster />

@@ -4,6 +4,10 @@ import type { BreadcrumbEntry, NavItem, NavMatch, NavigationMenu } from '@/types
 import { isSafeRedirect } from '@/utils/helpers';
 
 /** Backend menus -> sidebar items. Paths that are not in-app paths are dropped. */
+/** Last breadcrumb of a page below a menu page: New, Language or Edit. */
+const subPageLabel = (pathname: string) =>
+  pathname.endsWith('/new') ? 'New' : pathname.endsWith('/languages') ? 'Language' : 'Edit';
+
 export function toNavItems(menus: NavigationMenu[]): NavItem[] {
   return menus.map((menu) => ({
     key: menu.id,
@@ -38,6 +42,6 @@ export function buildBreadcrumbs(flat: NavMatch[], pathname: string): Breadcrumb
   match.parents.forEach((parent) => crumbs.push({ label: parent.label }));
   const isSubPage = pathname !== match.item.path;
   crumbs.push({ label: match.item.label, path: isSubPage ? match.item.path : undefined });
-  if (isSubPage) crumbs.push({ label: pathname.endsWith('/new') ? 'New' : 'Edit' });
+  if (isSubPage) crumbs.push({ label: subPageLabel(pathname) });
   return crumbs;
 }

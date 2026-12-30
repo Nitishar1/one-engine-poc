@@ -1,19 +1,33 @@
 /**
  * ITAssistant > Tab Items ("View Tab Item(s)"): Tab Name and Tab Type (from the item's tab), Help
- * With, Execution Mode, Action Type, Status; search, sort, add / edit / delete (Modified By / On
+ * With, Execution Mode, Action Type, Status; search, sort, Language (opens the Tab Item Language page),
+ * add / edit / delete (Modified By / On
  * and actions from CrudListPage).
  */
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import { useNavigate } from 'react-router-dom';
+import { Languages } from 'lucide-react';
 import { CrudListPage } from '@/components/common/CrudListPage';
 import { StatusTag } from '@/components/common/StatusTag';
-import { ROUTES } from '@/config/routes';
+import { languagesPath, ROUTES } from '@/config/routes';
 import { tabHooks } from '../tabs/tab.api';
 import { tabItemHooks } from './tabItem.api';
 import type { TabItem } from './tabItem.schema';
 
 export default function TabItemListPage() {
+  const navigate = useNavigate();
+  const languageAction = useCallback(
+    (row: TabItem) => [
+      {
+        label: 'Language',
+        icon: <Languages size={15} />,
+        onClick: () => navigate(languagesPath(ROUTES.itTabItems, row.id)),
+      },
+    ],
+    [navigate],
+  );
   const tabs = tabHooks.useList();
   const tabOf = useMemo(() => {
     const byId = new Map((tabs.data ?? []).map((t) => [t.id, t]));
@@ -70,6 +84,8 @@ export default function TabItemListPage() {
       columns={columns}
       nameOf={nameOf}
       searchValues={searchValues}
+      rowActions={languageAction}
+      rowActionCount={1}
     />
   );
 }

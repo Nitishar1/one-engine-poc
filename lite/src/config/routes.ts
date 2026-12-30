@@ -36,3 +36,7 @@ export const newPath = (listPath: string) => `${listPath}/new`;
 /** Edit page below a list page, e.g. /configurations/roles/role-1/edit. */
 export const editPath = (listPath: string, id: string) =>
   `${listPath}/${encodeURIComponent(id)}/edit`;
+
+/** Language page of a row, e.g. /it-assistant/tabs/tab-1/languages. */
+export const languagesPath = (listPath: string, id: string) =>
+  `${listPath}/${encodeURIComponent(id)}/languages`;

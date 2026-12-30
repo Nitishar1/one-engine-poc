@@ -7,6 +7,7 @@
 import { createCrudHooks } from '@/hooks/useCrudQueries';
 import { API_ENDPOINTS } from '@/services/api/apiEndpoints';
 import { createCrudService } from '@/services/api/crudService';
+import type { Translation } from '../languages/language.api';
 import type { UserAgreement } from './userAgreement.schema';
 
 export const USER_AGREEMENT_SAMPLE: UserAgreement[] = [
@@ -25,3 +26,25 @@ export const userAgreementHooks = createCrudHooks(
   userAgreementService,
   'Agreement',
 );
+
+/** Sample translations (GET /itassistant/user-agreements/:id/languages). */
+export const USER_AGREEMENT_LANGUAGE_SAMPLE: Translation<'agreementContent'>[] = [
+  {
+    id: 'ua-lang-1',
+    parentId: 'ua-1',
+    languageId: 1,
+    languageName: 'Spanish',
+    agreementContent: 'Spanish: Test Agreement',
+    modifiedBy: 'NaveenPisher1',
+    modifiedOn: '2026-12-11T08:18:58.000Z',
+  },
+  {
+    id: 'ua-lang-2',
+    parentId: 'ua-1',
+    languageId: 2,
+    languageName: 'Japanese',
+    agreementContent: 'Jap: Test Agreement',
+    modifiedBy: 'NaveenPisher1',
+    modifiedOn: '2026-12-11T08:19:16.000Z',
+  },
+];

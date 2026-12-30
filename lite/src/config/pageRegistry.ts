@@ -3,10 +3,14 @@ import { ROUTES } from './routes';
 
 type Page = LazyExoticComponent<ComponentType>;
 
-/** `list` opens at the menu path; `form` (if any) at <path>/new and <path>/:id/edit. */
+/**
+ * `list` opens at the menu path; `form` (if any) at <path>/new and <path>/:id/edit; each
+ * `subPages` entry at <path>/<key>, e.g. ':id/languages'.
+ */
 export interface PageEntry {
   list: Page;
   form?: Page;
+  subPages?: Record<string, Page>;
 }
 
 /**
@@ -76,14 +80,25 @@ export const PAGE_REGISTRY: Record<string, PageEntry> = {
   [ROUTES.userAgreement]: {
     list: lazy(() => import('@/features/itAssistant/userAgreement/UserAgreementListPage')),
     form: lazy(() => import('@/features/itAssistant/userAgreement/UserAgreementFormPage')),
+    subPages: {
+      ':id/languages': lazy(
+        () => import('@/features/itAssistant/userAgreement/UserAgreementLanguagePage'),
+      ),
+    },
   },
   [ROUTES.itTabs]: {
     list: lazy(() => import('@/features/itAssistant/tabs/TabListPage')),
     form: lazy(() => import('@/features/itAssistant/tabs/TabFormPage')),
+    subPages: {
+      ':id/languages': lazy(() => import('@/features/itAssistant/tabs/TabLanguagePage')),
+    },
   },
   [ROUTES.itTabItems]: {
     list: lazy(() => import('@/features/itAssistant/tabItems/TabItemListPage')),
     form: lazy(() => import('@/features/itAssistant/tabItems/TabItemFormPage')),
+    subPages: {
+      ':id/languages': lazy(() => import('@/features/itAssistant/tabItems/TabItemLanguagePage')),
+    },
   },
   [ROUTES.runbookDashboard]: {
     list: lazy(() => import('@/features/reports/runbookStats/dashboard/RunbookDashboardPage')),

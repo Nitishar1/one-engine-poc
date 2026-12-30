@@ -9,11 +9,18 @@ import type { Role } from '@/features/configurations/roles/role.schema';
 import type { AuthUser, LoginRequest } from '@/features/auth/types/auth.types';
 import type { HomeSummary } from '@/features/home/types/home.types';
 import type { Agent } from '@/features/agentRepository/agent.schema';
-import { USER_AGREEMENT_SAMPLE } from '@/features/itAssistant/userAgreement/userAgreement.api';
+import { LANGUAGE_SAMPLE } from '@/features/itAssistant/languages/language.api';
+import {
+  USER_AGREEMENT_LANGUAGE_SAMPLE,
+  USER_AGREEMENT_SAMPLE,
+} from '@/features/itAssistant/userAgreement/userAgreement.api';
 import type { UserAgreement } from '@/features/itAssistant/userAgreement/userAgreement.schema';
-import { TAB_SAMPLE } from '@/features/itAssistant/tabs/tab.api';
+import { TAB_LANGUAGE_SAMPLE, TAB_SAMPLE } from '@/features/itAssistant/tabs/tab.api';
 import type { ItTab } from '@/features/itAssistant/tabs/tab.schema';
-import { TAB_ITEM_SAMPLE } from '@/features/itAssistant/tabItems/tabItem.api';
+import {
+  TAB_ITEM_LANGUAGE_SAMPLE,
+  TAB_ITEM_SAMPLE,
+} from '@/features/itAssistant/tabItems/tabItem.api';
 import type { TabItem } from '@/features/itAssistant/tabItems/tabItem.schema';
 import type { Connection } from '@/features/orchestrator/connections/connection.schema';
 import type { RunbookLog } from '@/features/orchestrator/runbookLogs/runbookLogs.schema';
@@ -43,7 +50,7 @@ import {
   toolsSeed,
   agentsSeed,
 } from '../data/seed';
-import { crudRoutes } from './crudHandlers';
+import { childCrudRoutes, crudRoutes } from './crudHandlers';
 import { fail, ok, type MockResult, type MockRoute } from './types';
 
 /**
@@ -588,6 +595,26 @@ const itAssistantRoutes: MockRoute[] = [
     API_ENDPOINTS.itTabItems,
     new MockCollection<TabItem>('it-tab-items', TAB_ITEM_SAMPLE),
     { label: 'Tab Item' },
+  ),
+  { method: 'GET', pattern: API_ENDPOINTS.itLanguages, handler: () => ok(LANGUAGE_SAMPLE) },
+  // Language pages: one row per language per tab / tab item / agreement.
+  ...childCrudRoutes(
+    API_ENDPOINTS.userAgreements,
+    'languages',
+    new MockCollection('it-user-agreement-languages', USER_AGREEMENT_LANGUAGE_SAMPLE),
+    { label: 'Language', uniqueField: 'languageId' },
+  ),
+  ...childCrudRoutes(
+    API_ENDPOINTS.itTabs,
+    'languages',
+    new MockCollection('it-tab-languages', TAB_LANGUAGE_SAMPLE),
+    { label: 'Language', uniqueField: 'languageId' },
+  ),
+  ...childCrudRoutes(
+    API_ENDPOINTS.itTabItems,
+    'languages',
+    new MockCollection('it-tab-item-languages', TAB_ITEM_LANGUAGE_SAMPLE),
+    { label: 'Language', uniqueField: 'languageId' },
   ),
 ];
 

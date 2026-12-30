@@ -55,6 +55,8 @@ export const API_ENDPOINTS = {
   userAgreements: '/itassistant/user-agreements',
   itTabs: '/itassistant/tabs',
   itTabItems: '/itassistant/tab-items',
+  /** Language dropdown of the ITAssistant language pages. */
+  itLanguages: '/itassistant/languages',
   /** Orchestrator. */
   connections: '/orchestrator/connections',
   tools: '/orchestrator/tools',

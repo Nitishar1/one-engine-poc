@@ -10,7 +10,8 @@ import { useNavigation } from '@/features/navigation/hooks/useNavigation';
 
 /**
  * Routes built from the signed-in user's menu (GET /navigation): only pages in the menu can be
- * opened. Each menu path opens its registered page (plus /new and /:id/edit for forms), or
+ * opened. Each menu path opens its registered page (plus /new and /:id/edit for forms, and any
+ * sub-pages such as /:id/languages), or
  * "coming soon" when no page is registered for it yet.
  */
 export function DynamicRoutes() {
@@ -30,6 +31,10 @@ export function DynamicRoutes() {
               { path: `${path}/:id/edit`, element: <Form /> },
             ]
           : []),
+        ...Object.entries(entry.subPages ?? {}).map(([sub, SubPage]) => ({
+          path: `${path}/${sub}`,
+          element: <SubPage />,
+        })),
       ];
     });
     const start = nav.pages.some((p) => p.path === ROUTES.home) ? ROUTES.home : nav.pages[0]?.path;

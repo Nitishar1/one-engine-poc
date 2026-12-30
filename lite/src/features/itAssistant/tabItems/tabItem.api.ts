@@ -7,7 +7,8 @@
 import { createCrudHooks } from '@/hooks/useCrudQueries';
 import { API_ENDPOINTS } from '@/services/api/apiEndpoints';
 import { createCrudService } from '@/services/api/crudService';
-import type { TabItem } from './tabItem.schema';
+import type { Translation } from '../languages/language.api';
+import type { TabItem, TabItemLanguageField } from './tabItem.schema';
 
 export const TAB_ITEM_SAMPLE: TabItem[] = [
   {
@@ -79,3 +80,22 @@ export const TAB_ITEM_SAMPLE: TabItem[] = [
 
 export const tabItemService = createCrudService<TabItem>(API_ENDPOINTS.itTabItems);
 export const tabItemHooks = createCrudHooks('it-tab-items', tabItemService, 'Tab Item');
+
+/** Sample translations (GET /itassistant/tab-items/:id/languages). */
+export const TAB_ITEM_LANGUAGE_SAMPLE: Translation<TabItemLanguageField>[] = [
+  {
+    id: 'item-lang-1',
+    parentId: 'item-1',
+    languageId: 1,
+    languageName: 'Spanish',
+    helpWith: 'Rendimiento del sistema',
+    whenToUse: 'Tu PC tiene poco espacio en disco o una aplicación va lenta.',
+    whatItDoes: 'Eliminará todos los archivos temporales de usuario.',
+    howLong: 'Hasta 2 minutos',
+    successMessage: 'Los archivos temporales se han eliminado correctamente.',
+    failureMessage: 'No se pudieron eliminar los archivos temporales.',
+    userPromptMessage: '¿Seguro que quieres eliminar los archivos temporales?',
+    modifiedBy: 'NaveenPisher1',
+    modifiedOn: '2026-12-24T11:20:00.000Z',
+  },
+];

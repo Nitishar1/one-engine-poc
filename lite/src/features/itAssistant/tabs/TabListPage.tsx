@@ -1,13 +1,16 @@
 /**
  * ITAssistant > Tabs ("View Tab(s)"): Tab Name (with icon), Tab Type, Tab Mode, Execution Mode,
- * Width, Status; search, sort, add / edit / delete (Modified By / On and actions from
+ * Width, Status; search, sort, Language (opens the Tab Language page), add / edit / delete (Modified By / On and actions from
  * CrudListPage).
  */
+import { useCallback } from 'react';
 import { Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import { useNavigate } from 'react-router-dom';
+import { Languages } from 'lucide-react';
 import { CrudListPage } from '@/components/common/CrudListPage';
 import { StatusTag } from '@/components/common/StatusTag';
-import { ROUTES } from '@/config/routes';
+import { languagesPath, ROUTES } from '@/config/routes';
 import { tabHooks } from './tab.api';
 import type { ItTab } from './tab.schema';
 
@@ -38,6 +41,17 @@ const nameOf = (row: ItTab) => row.tabName;
 const searchValues = (row: ItTab) => [row.tabName, row.tabType, row.tabMode, row.executionMode];
 
 export default function TabListPage() {
+  const navigate = useNavigate();
+  const languageAction = useCallback(
+    (row: ItTab) => [
+      {
+        label: 'Language',
+        icon: <Languages size={15} />,
+        onClick: () => navigate(languagesPath(ROUTES.itTabs, row.id)),
+      },
+    ],
+    [navigate],
+  );
   return (
     <CrudListPage
       title="Tab(s)"
@@ -48,6 +62,8 @@ export default function TabListPage() {
       columns={COLUMNS}
       nameOf={nameOf}
       searchValues={searchValues}
+      rowActions={languageAction}
+      rowActionCount={1}
     />
   );
 }

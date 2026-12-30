@@ -7,6 +7,7 @@
 import { createCrudHooks } from '@/hooks/useCrudQueries';
 import { API_ENDPOINTS } from '@/services/api/apiEndpoints';
 import { createCrudService } from '@/services/api/crudService';
+import type { Translation } from '../languages/language.api';
 import type { ItTab } from './tab.schema';
 
 export const TAB_SAMPLE: ItTab[] = [
@@ -50,3 +51,25 @@ export const TAB_SAMPLE: ItTab[] = [
 
 export const tabService = createCrudService<ItTab>(API_ENDPOINTS.itTabs);
 export const tabHooks = createCrudHooks('it-tabs', tabService, 'Tab');
+
+/** Sample translations (GET /itassistant/tabs/:id/languages). */
+export const TAB_LANGUAGE_SAMPLE: Translation<'tabName'>[] = [
+  {
+    id: 'tab-lang-1',
+    parentId: 'tab-1',
+    languageId: 1,
+    languageName: 'Spanish',
+    tabName: 'Optimizador de PC',
+    modifiedBy: 'NaveenPisher1',
+    modifiedOn: '2026-12-23T07:12:13.000Z',
+  },
+  {
+    id: 'tab-lang-2',
+    parentId: 'tab-1',
+    languageId: 2,
+    languageName: 'Japanese',
+    tabName: 'PCオプティマイザー',
+    modifiedBy: 'NaveenPisher1',
+    modifiedOn: '2026-12-24T05:32:25.000Z',
+  },
+];

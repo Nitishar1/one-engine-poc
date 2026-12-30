@@ -11,7 +11,7 @@ import { AppButton } from './AppButton';
 import { AppCard } from './AppCard';
 import { AppTable } from './AppTable';
 import { PageHeader } from './PageHeader';
-import { RowActions } from './RowActions';
+import { RowActions, type RowAction } from './RowActions';
 
 interface CrudListPageProps<T extends BaseEntity> {
   title: string;
@@ -27,6 +27,10 @@ interface CrudListPageProps<T extends BaseEntity> {
   nameOf: (row: T) => string;
   searchValues: (row: T) => Array<string | number | undefined | null>;
   onView?: (row: T) => void;
+  /** Extra icon buttons per row, before View / Edit / Delete (e.g. Language). */
+  rowActions?: (row: T) => RowAction[];
+  /** Number of extra buttons rowActions returns (widens the Actions column). */
+  rowActionCount?: number;
   canEdit?: boolean;
   canDelete?: boolean;
   /** Extra content under the grid (e.g. a details drawer). */
@@ -47,6 +51,8 @@ export function CrudListPage<T extends BaseEntity>({
   nameOf,
   searchValues,
   onView,
+  rowActions,
+  rowActionCount = 0,
   canEdit = true,
   canDelete = true,
   children,
@@ -74,11 +80,12 @@ export function CrudListPage<T extends BaseEntity>({
       {
         title: <span className="sr-only">Actions</span>,
         key: 'actions',
-        width: 110,
+        width: 110 + rowActionCount * 32,
         align: 'right',
         render: (_, row) => (
           <RowActions
             entityName={nameOf(row)}
+            extra={rowActions?.(row)}
             onView={onView ? () => onView(row) : undefined}
             onEdit={canEdit ? () => navigate(editPath(listPath, row.id)) : undefined}
             onDelete={
@@ -94,6 +101,8 @@ export function CrudListPage<T extends BaseEntity>({
       columns,
       nameOf,
       onView,
+      rowActions,
+      rowActionCount,
       canEdit,
       canDelete,
       navigate,

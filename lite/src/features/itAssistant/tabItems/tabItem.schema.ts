@@ -80,3 +80,13 @@ export const tabItemSchema = z
   });
 
 export type TabItemFormValues = z.infer<typeof tabItemSchema>;
+
+/** Tab item texts that can be translated (Tab Item Language page). */
+export type TabItemLanguageField =
+  | 'helpWith'
+  | 'whenToUse'
+  | 'whatItDoes'
+  | 'howLong'
+  | 'successMessage'
+  | 'failureMessage'
+  | 'userPromptMessage';

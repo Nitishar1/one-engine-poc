@@ -24,6 +24,149 @@ export interface LiteUpdate {
 
 export const LITE_UPDATES: LiteUpdate[] = [
   {
+    date: '31 Dec 2026',
+    title: 'Fix: tooltip (Edit / Language / ...) stayed on screen after clicking a row button',
+    summary:
+      'The app used one shared antd tooltip (tooltip unique: true). When a click opened another ' +
+      'page, the hovered button was removed before "mouse left" fired, so the shared tooltip ' +
+      'stayed until a refresh. Removed unique: each button now has its own tooltip, which closes ' +
+      'with it.',
+    pages: [{ name: 'All pages with tooltip buttons (grids, header)', status: 'changed' }],
+    files: [
+      {
+        path: 'src/components/theme/ThemeProvider.tsx',
+        status: 'changed',
+        note: 'tooltip={{ arrow: false }} (unique: true removed).',
+      },
+    ],
+  },
+  {
+    date: '30 Dec 2026',
+    title: 'ITAssistant: Language button and language pages (Tabs, Tab Items, User Agreement)',
+    summary:
+      'Each row of Tabs, Tab Items and User Agreement has a new Language button. It opens a ' +
+      'language page (<list path>/:id/languages): Select Language plus the translated fields on ' +
+      'top, the languages already added in a grid below (edit / delete). Each language can be ' +
+      'added once. API: GET /itassistant/languages and <entity>/:id/languages ' +
+      '(GET/POST, PUT/DELETE .../:languageRowId). Sample rows are in the *.api.ts files.',
+    pages: [
+      { name: 'ITAssistant > Tabs > Language', status: 'new' },
+      { name: 'ITAssistant > Tab Items > Language', status: 'new' },
+      { name: 'ITAssistant > User Agreement > Language', status: 'new' },
+      {
+        name: 'ITAssistant > Tabs / Tab Items / User Agreement (Language button)',
+        status: 'changed',
+      },
+    ],
+    files: [
+      {
+        path: 'src/features/itAssistant/languages/language.api.ts',
+        status: 'new',
+        note: 'Language list (useLanguages), Translation type, useTranslationHooks for <entity>/:id/languages.',
+      },
+      {
+        path: 'src/features/itAssistant/languages/LanguagePage.tsx',
+        status: 'new',
+        note: 'Shared language page: form (Select Language + fields) and the languages grid.',
+      },
+      {
+        path: 'src/features/itAssistant/tabs/TabLanguagePage.tsx',
+        status: 'new',
+        note: 'Tab Language: Select Language, Tab.',
+      },
+      {
+        path: 'src/features/itAssistant/tabItems/TabItemLanguagePage.tsx',
+        status: 'new',
+        note: 'Tab Item Language: Tab (read-only), Select Language and the 7 texts.',
+      },
+      {
+        path: 'src/features/itAssistant/userAgreement/UserAgreementLanguagePage.tsx',
+        status: 'new',
+        note: 'User Agreement Language: Select Language, Agreement Content.',
+      },
+      {
+        path: 'src/features/itAssistant/tabs/TabListPage.tsx',
+        status: 'changed',
+        note: 'Language button in each row.',
+      },
+      {
+        path: 'src/features/itAssistant/tabItems/TabItemListPage.tsx',
+        status: 'changed',
+        note: 'Language button in each row.',
+      },
+      {
+        path: 'src/features/itAssistant/userAgreement/UserAgreementListPage.tsx',
+        status: 'changed',
+        note: 'Language button in each row.',
+      },
+      {
+        path: 'src/features/itAssistant/tabs/tab.api.ts',
+        status: 'changed',
+        note: 'TAB_LANGUAGE_SAMPLE (sample rows).',
+      },
+      {
+        path: 'src/features/itAssistant/tabItems/tabItem.api.ts',
+        status: 'changed',
+        note: 'TAB_ITEM_LANGUAGE_SAMPLE (sample rows).',
+      },
+      {
+        path: 'src/features/itAssistant/tabItems/tabItem.schema.ts',
+        status: 'changed',
+        note: 'TabItemLanguageField (the translatable texts).',
+      },
+      {
+        path: 'src/features/itAssistant/userAgreement/userAgreement.api.ts',
+        status: 'changed',
+        note: 'USER_AGREEMENT_LANGUAGE_SAMPLE (sample rows).',
+      },
+      {
+        path: 'src/components/common/RowActions.tsx',
+        status: 'changed',
+        note: 'extra: icon buttons before View / Edit / Delete.',
+      },
+      {
+        path: 'src/components/common/CrudListPage.tsx',
+        status: 'changed',
+        note: 'rowActions / rowActionCount props (extra row buttons).',
+      },
+      {
+        path: 'src/config/pageRegistry.ts',
+        status: 'changed',
+        note: 'subPages: the 3 language pages at :id/languages.',
+      },
+      {
+        path: 'src/app/DynamicRoutes.tsx',
+        status: 'changed',
+        note: 'Adds a route for each subPages entry.',
+      },
+      {
+        path: 'src/config/routes.ts',
+        status: 'changed',
+        note: 'languagesPath(listPath, id).',
+      },
+      {
+        path: 'src/services/api/apiEndpoints.ts',
+        status: 'changed',
+        note: 'itLanguages: /itassistant/languages.',
+      },
+      {
+        path: 'src/features/navigation/utils/navTree.ts',
+        status: 'changed',
+        note: 'Breadcrumb shows Language on the language pages.',
+      },
+      {
+        path: 'src/mocks/handlers/crudHandlers.ts',
+        status: 'changed',
+        note: 'childCrudRoutes for <entity>/:id/languages (skip on the lab laptop).',
+      },
+      {
+        path: 'src/mocks/handlers/index.ts',
+        status: 'changed',
+        note: 'Mock language list and language routes (skip on the lab laptop).',
+      },
+    ],
+  },
+  {
     date: '28 Dec 2026',
     title: 'ITAssistant: User Agreement, Tabs and Tab Items pages',
     summary:

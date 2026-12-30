@@ -104,6 +104,7 @@ const ORDER = [
   'src/features/configurations/lockedAccounts/',
   'src/features/configurations/authorization/',
   'src/features/agentRepository/',
+  'src/features/itAssistant/languages/',
   'src/features/itAssistant/tabs/',
   'src/features/itAssistant/',
   'src/features/orchestrator/runbookOptions.api.ts',
